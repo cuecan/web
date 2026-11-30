@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { BrandMark } from '@/components/brand-mark';
 
 const GITHUB_URL = 'https://github.com/cuecan/screen-recorder';
+const GITHUB_LICENSE_URL = 'https://github.com/cuecan/screen-recorder/blob/main/LICENSE';
 const GITHUB_RELEASES_URL = 'https://github.com/cuecan/screen-recorder/releases';
 const GITHUB_ISSUES_URL = 'https://github.com/cuecan/screen-recorder/issues/new/choose';
 const GITHUB_DISCUSSIONS_URL = 'https://github.com/cuecan/screen-recorder/discussions';
@@ -185,6 +186,16 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                                         className="type-ui text-ink-muted transition-colors duration-150 hover:text-ink"
                                     >
                                         GitHub (Source-available)
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href={GITHUB_LICENSE_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="type-ui text-ink-muted transition-colors duration-150 hover:text-ink"
+                                    >
+                                        Source-available license
                                     </a>
                                 </li>
                                 <li>

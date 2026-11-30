@@ -132,8 +132,8 @@ const PRIVACY_PILLARS = [
 ];
 
 const BETA_TERMS = [
-    'Free 30-day beta builds & updates',
-    'One-time purchase at 1.0 (no subscription)',
+    'Free 30-day public beta & updates',
+    'One-time purchase for v1.0 and all 1.x updates',
     'Plain local files, yours forever',
     'Source-available on GitHub',
 ];
@@ -170,6 +170,10 @@ function HeroStage() {
 
             <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
                 <div className="mx-auto max-w-4xl text-center">
+                    <p className="type-ui mb-5 inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3.5 py-1 font-medium text-ink-muted">
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />
+                        <span>Source-available · Public Beta for Mac</span>
+                    </p>
                     <h1
                         id="hero-heading"
                         className="font-display text-[clamp(2.5rem,5.8vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.045em] text-balance text-ink"
@@ -188,7 +192,7 @@ function HeroStage() {
                                 className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg bg-ink px-6 font-display font-semibold text-surface transition-[background-color,transform] duration-180 ease-out hover:bg-stage-surface active:translate-y-px"
                             >
                                 <DownloadIcon />
-                                <span>Download free beta</span>
+                                <span>Download Free Beta</span>
                             </a>
                             <a
                                 href={SOURCE_URL}
@@ -201,7 +205,7 @@ function HeroStage() {
                             </a>
                         </div>
                         <p className="type-ui text-ink-muted">
-                            Free 30-day beta · Signed &amp; notarized · Apple silicon, macOS 26+ · Works offline
+                            Beta builds expire after 30 days · One-time purchase at v1.0 · Apple silicon, macOS 26+
                         </p>
                     </div>
                 </div>
@@ -813,19 +817,18 @@ function ClosingBandSection() {
             <div className="mx-auto grid max-w-6xl divide-y divide-rule px-5 sm:px-8 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
                 <div className="py-16 lg:py-24 lg:pr-12">
                     <h2 id="beta-pricing-heading" className="type-section text-balance text-ink">
-                        Free while in beta. One-time purchase at 1.0.
+                        Source-available. Pay once, own v1 forever.
                     </h2>
                     <p className="type-body mt-4 max-w-[56ch] text-ink-muted">
-                        Official signed and notarized beta builds are free for everyone, including companies. Each build
-                        records for 30 days with free updates, and anything you&rsquo;ve recorded stays openable and
-                        exportable forever.
+                        Signed and notarized public beta builds are free for everyone, including companies. Each beta
+                        build records for 30 days with free updates, and anything you&rsquo;ve recorded stays openable
+                        and exportable forever.
                     </p>
                     <p className="type-body mt-3 max-w-[56ch] text-ink-muted">
-                        At 1.0, official builds will be a{' '}
+                        At v1.0, official builds will be a{' '}
                         <strong className="font-semibold text-ink">one-time purchase</strong> with no subscription
-                        (price TBD, backed by a money-back guarantee). Buying the binary skips Xcode, includes automatic
-                        updates, and funds ongoing development. Solo individuals are always welcome to build free from
-                        the{' '}
+                        (price TBD, backed by a money-back guarantee), covering signed binaries and all 1.x automatic
+                        updates. Solo individuals can compile from the{' '}
                         <a
                             href={SOURCE_URL}
                             target="_blank"
@@ -834,8 +837,8 @@ function ClosingBandSection() {
                         >
                             source on GitHub
                         </a>{' '}
-                        (without automatic updates); companies and organizations with more than one person need a paid
-                        per-seat license at 1.0.
+                        anytime (without automatic updates); companies and organizations with more than one person need
+                        a paid per-seat license at v1.0.
                     </p>
 
                     <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
@@ -853,7 +856,7 @@ function ClosingBandSection() {
                             className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg bg-ink px-6 font-display font-semibold text-surface transition-[background-color,transform] duration-180 ease-out hover:bg-stage-surface active:translate-y-px"
                         >
                             <DownloadIcon />
-                            <span>Download free beta</span>
+                            <span>Download Free Beta</span>
                         </a>
                         <p className="type-ui mt-4 text-ink-muted">
                             Found a bug?{' '}

@@ -144,6 +144,14 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                                         Privacy
                                     </Link>
                                 </li>
+                                <li>
+                                    <Link
+                                        href="/sync"
+                                        className="type-ui text-ink-muted transition-colors duration-150 hover:text-ink"
+                                    >
+                                        Lip-sync calibrator
+                                    </Link>
+                                </li>
                             </ul>
                         </div>
 

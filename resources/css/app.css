@@ -184,6 +184,47 @@ html {
     animation-delay: 0.8s;
 }
 
+@keyframes cc-sync-flash {
+    0%,
+    74%,
+    100% {
+        background-color: #162344;
+        box-shadow: none;
+    }
+    78%,
+    89% {
+        background-color: #ffffff;
+        box-shadow: 0 0 24px rgb(255 255 255 / 0.45);
+    }
+}
+
+@keyframes cc-sync-wave {
+    0%,
+    74% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    79% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+    96%,
+    100% {
+        opacity: 0;
+        transform: scale(1.25);
+    }
+}
+
+.cc-sync-screen {
+    animation: cc-sync-flash 2.2s ease-out infinite;
+}
+
+.cc-sync-wave {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cc-sync-wave 2.2s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

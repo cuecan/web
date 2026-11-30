@@ -5,7 +5,7 @@ import SiteLayout from './layouts/site';
 
 void createInertiaApp({
     serverHead: true,
-    layout: (name) => (name === 'Error' ? null : SiteLayout),
+    layout: (name) => (name === 'Error' || name === 'sync' ? null : SiteLayout),
     progress: {
         color: '#e77539',
     },

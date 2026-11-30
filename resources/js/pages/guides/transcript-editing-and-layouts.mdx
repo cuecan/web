@@ -1,0 +1,58 @@
+---
+title: Edit in the transcript, switch layouts, and clean up audio
+description: Cut false starts and pauses right in the local transcript, change clip layouts without re-recording, level your voice for YouTube, and export.
+image: /images/guides/transcript-editor.jpg
+order: 2
+# Uncomment once a companion video is recorded to render the player and emit VideoObject JSON-LD:
+# video:
+#   youtube: https://youtu.be/XXXXXXXXXXX
+#   title: Transcript editing, layouts, and audio in CueCan for Mac
+#   upload_date: 2026-11-28
+#   duration: PT3M10S
+---
+
+import { Callout } from '@/components/guide-ui';
+import { VideoEmbed } from '@/components/video-embed';
+
+<VideoEmbed
+    title="Transcript editing, layouts, and audio in CueCan for Mac"
+    placeholder="[Video placeholder: walkthrough striking out a false start and 4.7 seconds of silence in the transcript, switching a clip from Card to Camera, and exporting]"
+/>
+
+Once you stop recording, CueCan transcribes the take locally on your Mac and times every word. Nothing leaves your machine.
+
+## Cut words and silences non-destructively
+
+Instead of hunting through waveforms for false starts, edit directly in the transcript:
+
+- Strike out retakes, filler words, or long pauses to remove them from the timeline.
+- Fix any word the transcription misheard so captions stay accurate.
+- Run **Remove Silences** in one pass to tighten dead air across the whole take.
+- Trim, split, speed up clips, or hold the screen on a single frame while you keep talking.
+
+<Callout type="note" title="Non-destructive edits">
+    Your original screen, camera, and audio files are never altered. You can undo any cut or restore a deleted line at any time.
+</Callout>
+
+## Switch clip layouts and framing
+
+Each clip on the timeline has its own layout controls:
+
+- Switch between **Side by side**, **Card**, **Camera**, or **Screen**.
+- Reposition, resize, reshape, and adjust corner roundness on your camera card.
+- Pick a backdrop, inset spacing, and animated captions in two styles.
+
+## Clean up sound and level for YouTube
+
+CueCan keeps your microphone and Mac system audio on independent tracks. Adjust **Cleanup** to dial down room noise, shape voice clarity with **Voice**, and export with loudness already leveled for YouTube. You can also fine-tune lip sync on any individual take.
+
+## Export MP4, subtitles, or an editor timeline
+
+When the cut is ready, export directly from CueCan:
+
+- **MP4** at 1080p or 4K in HEVC or H.264.
+- Both the **16:9 video** and **9:16 Short** from one take.
+- **SRT subtitles** and a plain text transcript.
+- An **FCPXML timeline** to finish the edit in Final Cut Pro or DaVinci Resolve.
+
+Want an agent to handle the rough cut? Read [Edit a take with Claude Code over local MCP](/guides/editing-with-claude-code).

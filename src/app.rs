@@ -2,12 +2,16 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, OgType};
 use laravel::{Application, inertia, model};
 
+use crate::content::Guide;
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
 use crate::models::User;
 use crate::routes;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_providers(|providers| {
+            providers.add(prezet::Prezet::new().collection::<Guide>("guides"));
+        })
         .with_head(|head, config| {
             head.defaults(
                 Head::new()

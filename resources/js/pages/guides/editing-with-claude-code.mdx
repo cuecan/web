@@ -1,0 +1,51 @@
+---
+title: Edit a take with Claude Code over local MCP
+description: Connect CueCan's built-in local MCP server to Claude Code so an agent can fix vocabulary, cut retakes and dead air, and leave the timeline ready to review.
+order: 3
+# Uncomment once a companion video is recorded to render the player and emit VideoObject JSON-LD:
+# video:
+#   youtube: https://youtu.be/XXXXXXXXXXX
+#   title: Rough-cutting a CueCan take with Claude Code over MCP
+#   upload_date: 2026-11-28
+#   duration: PT2M45S
+---
+
+import { Callout, Prompt } from '@/components/guide-ui';
+import { VideoEmbed } from '@/components/video-embed';
+
+<VideoEmbed
+    title="Rough-cutting a CueCan take with Claude Code over MCP"
+    placeholder="[Video placeholder: side-by-side clip running Claude Code to remove retakes and silences on an open CueCan take]"
+/>
+
+CueCan for Mac does everything on its own without an AI agent. When you want to move faster through a rough take, its built-in local MCP server lets an agent like Claude Code inspect and edit the take you currently have open.
+
+## Connect CueCan to Claude Code
+
+Register CueCan's local helper binary once from your terminal:
+
+```bash
+claude mcp add cuecan-mac -- /Applications/CueCan.app/Contents/Helpers/cuecan mcp
+```
+
+The MCP server runs locally on your Mac and talks directly to the open CueCan project.
+
+## Ask for a rough cut
+
+With a transcribed take open in CueCan, ask Claude Code in plain language to clean it up:
+
+<Prompt agent="Claude Code">
+    Keep the last take of each line and cut the pauses.
+</Prompt>
+
+The agent reads the word-timed transcript and calls CueCan's editing tools locally (`set_vocabulary`, `cut`, `remove_silences`) to fix technical terms, drop false starts, and tighten silences.
+
+## Review and finish on the timeline
+
+Every cut the agent makes appears immediately on CueCan's timeline and in the struck-out transcript. Watch the cut back, restore any line you want to keep, tweak clip layouts, and export to MP4, SRT, Final Cut Pro, or DaVinci Resolve.
+
+<Callout type="note" title="Optional workflow">
+    The MCP server is completely optional. Everything in CueCan works directly in the native macOS app without connecting an agent.
+</Callout>
+
+New to CueCan? Start with [Record 16:9 and 9:16 with aspect-first framing](/guides/aspect-first-recording).

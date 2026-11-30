@@ -15,6 +15,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     const page = usePage<{ name: string }>();
     const { name } = page.props;
     const isHome = page.component === 'home';
+    const isGuides = page.component.startsWith('guides/');
     const isPrivacy = page.component === 'mac/privacy';
     const [scrolled, setScrolled] = useState(false);
     const topSentinelRef = useRef<HTMLDivElement>(null);
@@ -86,6 +87,16 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                             Mac app
                         </Link>
                         <Link
+                            href="/guides"
+                            aria-current={isGuides ? 'page' : undefined}
+                            className={[
+                                'type-ui whitespace-nowrap font-medium transition-colors duration-150',
+                                isGuides ? 'text-signal' : 'text-ink-muted hover:text-ink',
+                            ].join(' ')}
+                        >
+                            Guides
+                        </Link>
+                        <Link
                             href="/mac/privacy"
                             aria-current={isPrivacy ? 'page' : undefined}
                             className={[
@@ -134,6 +145,14 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                                         className="type-ui text-ink-muted transition-colors duration-150 hover:text-ink"
                                     >
                                         CueCan for Mac
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/guides"
+                                        className="type-ui text-ink-muted transition-colors duration-150 hover:text-ink"
+                                    >
+                                        Guides
                                     </Link>
                                 </li>
                                 <li>

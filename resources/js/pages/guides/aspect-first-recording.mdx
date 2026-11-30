@@ -1,0 +1,46 @@
+---
+title: Record 16:9 and 9:16 with aspect-first framing
+description: Set a calibrated frame on your Mac desktop before recording, snap windows flush, shrink the frame for crisp text, and capture separate tracks.
+image: /images/guides/aspect-first.jpg
+order: 1
+# Uncomment once a companion video is recorded to render the player and emit VideoObject JSON-LD:
+# video:
+#   youtube: https://youtu.be/XXXXXXXXXXX
+#   title: Aspect-first screen recording in CueCan for Mac
+#   upload_date: 2026-11-28
+#   duration: PT2M30S
+---
+
+import { Callout, Step, Steps } from '@/components/guide-ui';
+import { VideoEmbed } from '@/components/video-embed';
+
+<VideoEmbed
+    title="Aspect-first screen recording in CueCan for Mac"
+    placeholder="[Video placeholder: 60-second walkthrough showing a window snapping into a 16:9 frame, dragging smaller to 2x, and previewing 16:9 + 9:16 side by side]"
+/>
+
+Most screen recorders capture your full display and leave the framing for post. CueCan flips the order: you place the aspect ratio directly on your desktop before you hit record.
+
+## How aspect-first recording works
+
+<Steps>
+    <Step title="Pick 16:9, 9:16, or both">
+        Choose landscape for YouTube, vertical for Shorts, or both to capture a video and a Short from the same take with a live preview of each.
+    </Step>
+    <Step title="Snap any window flush to the frame">
+        Drop your editor, browser, or terminal into the frame and it aligns cleanly to the edges with no black bars or crooked borders.
+    </Step>
+    <Step title="Drag smaller when text looks tiny">
+        Shrink the desktop frame to record at 1.5×, 2×, or 3× scale. The snapped window resizes to match so exported code and UI stay sharp with zero blurry zoom.
+    </Step>
+</Steps>
+
+## Capture separate tracks in one pass
+
+Every take saves your screen, camera, microphone, and Mac system audio as separate files. You can also record your camera alone, or pause and resume mid-take without starting a new project.
+
+<Callout type="tip" title="Calibrate lip sync once">
+    Cameras often run a few frames behind a USB or XLR microphone. Open **Settings → Calibrate** in CueCan for Mac and open the [lip-sync calibrator](/sync) on your phone to measure the offset once for your gear.
+</Callout>
+
+Next: [Edit in the transcript, switch layouts, and clean up audio](/guides/transcript-editing-and-layouts).

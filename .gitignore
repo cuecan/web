@@ -14,4 +14,7 @@
 
 # Local environment
 .env
-/.cargo/config.local.toml
+
+# Skills
+.claude
+.agents/skills

@@ -1,5 +1,5 @@
 use laravel::foundation::ApplicationBuilder;
-use laravel::head::{Head, OgType};
+use laravel::head::{Head, ImageType, OgImage, OgType, TwitterCard};
 use laravel::{Application, inertia, model};
 
 use crate::content::Guide;
@@ -12,13 +12,25 @@ pub fn configure() -> ApplicationBuilder {
         .with_providers(|providers| {
             providers.add(prezet::Prezet::new().collection::<Guide>("guides"));
         })
-        .with_head(|head, config| {
+        .with_head(|head, _| {
             head.defaults(
                 Head::new()
+                    .title("CueCan")
+                    .title_template("%s · CueCan")
                     .canonical()
                     .og_type(OgType::Website)
-                    .og_site_name(&config.app.name),
-            );
+                    .og_site_name("CueCan")
+                    .og_locale("en_US")
+                    .og_image(
+                        OgImage::new("/og-cuecan-mac.png")
+                            .alt("CueCan for Mac: aspect-first screen recorder and transcript editor")
+                            .size(1200, 630)
+                            .mime(ImageType::Png),
+                    )
+                    .twitter_card(TwitterCard::SummaryLargeImage)
+                    .theme_color("#f5f1e8"),
+            )
+            .errors(Head::new().hidden_from_robots());
         })
         .with_migrations(laravel::db::migrations!("database/migrations"))
         .with_schema(laravel::db::schema!("database/schema"))

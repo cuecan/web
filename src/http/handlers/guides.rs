@@ -1,15 +1,16 @@
 use std::sync::Arc;
 
+use laravel::head::schema::{Article, Breadcrumbs, Organization};
 use laravel::head::{self, Head};
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
+use laravel::url;
 use prezet::Entry;
 use serde::Serialize;
 
 use crate::content::Guide;
 
-const INDEX_DESCRIPTION: &str =
-    "User guides for CueCan for Mac covering aspect-first framing, transcript editing, clip layouts, audio cleanup, and local MCP.";
+const INDEX_DESCRIPTION: &str = "User guides for CueCan for Mac covering aspect-first framing, transcript editing, clip layouts, audio cleanup, and local MCP.";
 
 /// What a list of guides shows for each one.
 #[derive(Serialize)]
@@ -40,8 +41,19 @@ impl<'a> Summary<'a> {
 pub async fn index() -> laravel::Result<Page> {
     let guides = visible().await?;
     let summaries: Vec<_> = guides.iter().map(Summary::from_entry).collect();
+    let index_url = url::to("/guides");
 
-    head::merge(Head::new().title("Guides").description(INDEX_DESCRIPTION));
+    head::merge(
+        Head::new()
+            .title("Guides")
+            .description(INDEX_DESCRIPTION)
+            .meta("og:url", &index_url)
+            .schema(
+                Breadcrumbs::new()
+                    .item("CueCan", url::to("/"))
+                    .item("Guides", &index_url),
+            ),
+    );
 
     Ok(inertia::render("guides/index", props! { guides => summaries }))
 }
@@ -56,7 +68,39 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
         .map(Summary::from_entry)
         .collect();
 
+    let home_url = url::to("/");
+    let guides_url = url::to("/guides");
+    let page_url = url::to(&format!("/guides/{slug}"));
+    let image_url = guide
+        .front
+        .preview_image()
+        .map(|img| url::to(&img))
+        .unwrap_or_else(|| url::to("/og-cuecan-mac.png"));
+
+    let publisher = Organization::new()
+        .name("CueCan")
+        .url(&home_url)
+        .logo(url::to("/icon-512.png"));
+
+    let article = Article::new()
+        .headline(&guide.front.title)
+        .description(&guide.front.description)
+        .url(&page_url)
+        .image(image_url)
+        .publisher(publisher);
+
+    let breadcrumbs = Breadcrumbs::new()
+        .item("CueCan", &home_url)
+        .item("Guides", &guides_url)
+        .item(&guide.front.title, &page_url);
+
     head::merge(&guide.front);
+    head::merge(
+        Head::new()
+            .meta("og:url", &page_url)
+            .schema(article)
+            .schema(breadcrumbs),
+    );
 
     Ok(inertia::render(
         &guide.component,

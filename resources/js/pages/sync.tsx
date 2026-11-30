@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 import { BrandMark } from '@/components/brand-mark';
@@ -103,8 +103,6 @@ export default function Sync() {
 
     return (
         <>
-            <Head title="Calibrate lip sync" />
-
             <div className="paper-grid min-h-svh bg-paper text-ink">
                 <main className="mx-auto flex min-h-svh max-w-[480px] flex-col px-5 pt-5 pb-10 sm:pt-8">
                     <header className="flex items-center justify-between gap-4">

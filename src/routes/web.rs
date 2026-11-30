@@ -1,6 +1,6 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::{guides, home, mac_privacy, sync};
+use crate::http::handlers::{guides, home, mac_privacy, robots, sitemap, sync};
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
@@ -9,6 +9,12 @@ pub fn routes(route: &mut Router) {
 
     route.get("/guides", guides::index);
     route.get("/guides/{*slug}", guides::show);
+
+    route.get("/robots.txt", robots::show);
+    route.get("/sitemap.xml", sitemap::show);
+
+    route.permanent_redirect("/privacy", "/mac/privacy");
+    route.permanent_redirect("/mcp", "/guides/editing-with-claude-code");
 
     route.fallback(async || laravel::abort(404));
 }

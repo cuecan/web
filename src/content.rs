@@ -91,12 +91,10 @@ impl GuideVideo {
 
     /// Explicit poster thumbnail or YouTube's standard thumbnail URL.
     pub fn thumbnail_url(&self) -> Option<String> {
-        non_empty(self.thumbnail.as_deref())
-            .map(str::to_owned)
-            .or_else(|| {
-                self.youtube_id()
-                    .map(|id| format!("https://i.ytimg.com/vi/{id}/hqdefault.jpg"))
-            })
+        non_empty(self.thumbnail.as_deref()).map(str::to_owned).or_else(|| {
+            self.youtube_id()
+                .map(|id| format!("https://i.ytimg.com/vi/{id}/hqdefault.jpg"))
+        })
     }
 
     /// Builds a schema.org `VideoObject` JSON-LD value when a playable source exists.

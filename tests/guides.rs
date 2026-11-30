@@ -28,6 +28,13 @@ async fn every_guide_renders_as_its_own_page(app: Application) {
         // `component(..)` also looks for a page file, and doesn't accept the `mdx` extension yet...
         assert_eq!(page.page().component, guide.component);
         page.equals("guide.title", &guide.front.title);
+
+        response
+            .assert_head()
+            .title(&format!("{} · CueCan", guide.front.title))
+            .meta("og:type", "article")
+            .schema("Article")
+            .schema("BreadcrumbList");
     }
 }
 

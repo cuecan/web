@@ -4,7 +4,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::url;
 
 const TITLE: &str = "CueCan for Mac — Screen recording that frames itself";
-const DESCRIPTION: &str = "Standalone native Mac screen recorder and transcript editor for Apple silicon. Frame 16:9 or 9:16 before you record, edit by transcript, and export locally.";
+const DESCRIPTION: &str = "Native Mac screen recorder and transcript editor for Apple silicon. Capture 16:9, 9:16, or both in one take, clean up your voice locally, and edit by transcript.";
 
 pub async fn show() -> Page {
     let home_url = url::to("/");

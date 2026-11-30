@@ -55,8 +55,8 @@ const CALIBRATION_STEPS = [
         number: '1',
         body: (
             <>
-                On your Mac, open CueCan&rsquo;s Settings and choose{' '}
-                <strong className="font-semibold text-ink">Calibrate</strong>.
+                On your Mac, open <strong className="font-semibold text-ink">Settings → Recording → Lip sync</strong>{' '}
+                and choose <strong className="font-semibold text-ink">Calibrate&hellip;</strong>
             </>
         ),
     },
@@ -169,7 +169,7 @@ export default function Sync() {
 /** Miniature optical preview of the synchronized white flash and 3 kHz acoustic pulse. */
 function SignalPreview() {
     return (
-        <div className="relative mt-9 mb-6">
+        <div className="relative mt-16 mb-6">
             <div className="pointer-events-none absolute right-4 bottom-full z-10 -mb-[3px]">
                 <PerchedBird tone="light" className="w-[54px]" />
             </div>

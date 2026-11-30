@@ -21,7 +21,6 @@ export function DraftBadge() {
 /** 16:9 card art: explicit cover image / video thumbnail, or a hatched CueCan plate fallback. */
 function CardArt({ guide, index }: { guide: GuideSummary; index: number }) {
     const accent = PLATE_ACCENTS[index % PLATE_ACCENTS.length];
-    const plateNumber = String(index + 1).padStart(2, '0');
 
     return (
         <div className="relative aspect-video overflow-hidden rounded-xl border border-rule bg-surface">
@@ -34,16 +33,13 @@ function CardArt({ guide, index }: { guide: GuideSummary; index: number }) {
                 />
             ) : (
                 <div
-                    className="flex size-full flex-col justify-between p-5"
+                    className="flex size-full items-center justify-center p-6"
                     style={{
                         backgroundColor: `color-mix(in srgb, ${accent} 7%, white)`,
                         backgroundImage: `repeating-linear-gradient(135deg, color-mix(in srgb, ${accent} 12%, transparent) 0 1px, transparent 1px 14px)`,
                     }}
                 >
-                    <span className="tabular font-mono text-[12px] font-medium" style={{ color: accent }}>
-                        Guide {plateNumber}
-                    </span>
-                    <BrandMark tone="light" className="size-9 self-end opacity-85" />
+                    <BrandMark tone="light" className="size-12 opacity-90" />
                 </div>
             )}
 
@@ -264,7 +260,7 @@ export function DownloadBanner() {
             <div className="relative max-w-xl">
                 <h2 className="type-section text-balance text-stage-ink">Try CueCan for Mac during the free beta.</h2>
                 <p className="type-body mt-3 text-stage-muted">
-                    Standalone, source-available screen recording and transcript editing for Apple silicon. Free during
+                    Source-available screen recording and transcript editing for Apple silicon. Free during the 30-day
                     beta for individuals and teams, with no account or cloud uploads.
                 </p>
             </div>
@@ -273,7 +269,7 @@ export function DownloadBanner() {
                     href={DOWNLOAD_URL}
                     className="type-body inline-flex h-12 items-center gap-2.5 rounded-xl bg-surface px-5 font-display font-semibold text-ink transition-[background-color,transform] duration-180 ease-out hover:bg-paper active:translate-y-px"
                 >
-                    <span>Download beta for Mac</span>
+                    <span>Download free beta</span>
                 </a>
             </div>
         </div>
@@ -354,6 +350,42 @@ export function Prompt({ agent = 'Claude Code', children }: { agent?: string; ch
                 {children}
             </blockquote>
         </figure>
+    );
+}
+
+/** Copyable terminal command block that wraps cleanly without horizontal overflow. */
+export function CommandBlock({ command, label = 'Terminal' }: { command: string; label?: string }) {
+    const [copied, setCopied] = useState(false);
+
+    const handleCopy = () => {
+        if (typeof navigator === 'undefined' || !navigator.clipboard) {
+            return;
+        }
+        void navigator.clipboard.writeText(command).then(() => {
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 1800);
+        });
+    };
+
+    return (
+        <div className="my-7 overflow-hidden rounded-xl border border-stage-rule bg-stage text-stage-ink">
+            <div className="flex items-center justify-between gap-4 border-b border-stage-rule px-4 py-2.5">
+                <span className="type-ui text-stage-muted">{label}</span>
+                <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="type-ui cursor-pointer font-medium text-signal-bright transition-colors duration-150 hover:text-stage-ink"
+                >
+                    {copied ? 'Copied' : 'Copy command'}
+                </button>
+            </div>
+            <pre
+                data-command-block=""
+                className="m-0 overflow-x-auto border-0 bg-transparent px-4 py-3.5 font-mono text-[0.875rem] leading-relaxed break-words whitespace-pre-wrap text-stage-ink"
+            >
+                <code className="border-0 bg-transparent p-0 text-inherit">{command}</code>
+            </pre>
+        </div>
     );
 }
 

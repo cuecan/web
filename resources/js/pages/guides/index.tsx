@@ -27,8 +27,8 @@ export default function Index({ guides }: { guides: GuideSummary[] }) {
                             CueCan for Mac guides
                         </h1>
                         <p className="type-body mt-4 max-w-[54ch] text-pretty text-ink-muted">
-                            Short walkthroughs showcasing how CueCan handles aspect-first recording, transcript editing,
-                            clip layouts, sound cleanup, and local MCP edits with Claude Code.
+                            Short guides on aspect-first recording, transcript editing, audio cleanup, and optional
+                            Claude Code workflows.
                         </p>
                     </div>
 
@@ -43,7 +43,7 @@ export default function Index({ guides }: { guides: GuideSummary[] }) {
                     <div className="mx-auto max-w-xl px-5 text-center sm:px-8">
                         <h2 className="type-section text-ink">No guides published yet.</h2>
                         <p className="type-body mt-3 text-ink-muted">
-                            [Placeholder: CueCan for Mac walkthroughs will appear here once published.]
+                            CueCan for Mac guides will appear here once published.
                         </p>
                         <div className="mt-6">
                             <Link

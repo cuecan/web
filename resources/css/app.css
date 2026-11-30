@@ -261,7 +261,7 @@ html {
     color: var(--color-ink);
 }
 
-.guide-prose pre {
+.guide-prose pre:not([data-command-block]) {
     margin-top: 1.75rem;
     margin-bottom: 1.75rem;
     padding: 1.125rem 1.25rem;
@@ -272,6 +272,8 @@ html {
     font-family: var(--font-mono);
     font-size: var(--text-ui);
     line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: var(--color-stage-ink);
 }
 

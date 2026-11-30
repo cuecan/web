@@ -132,7 +132,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                                 <span>{name}</span>
                             </Link>
                             <p className="type-ui mt-3 max-w-sm text-ink-muted">
-                                Standalone aspect-first screen recorder and transcript editor for Apple silicon Macs.
+                                Native Mac screen recorder and transcript editor for Apple silicon.
                             </p>
                         </div>
 

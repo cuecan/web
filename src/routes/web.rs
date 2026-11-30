@@ -1,9 +1,10 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::welcome;
+use crate::http::handlers::{home, mac_privacy};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.get("/", home::show);
+    route.get("/mac/privacy", mac_privacy::show);
 
     route.fallback(async || laravel::abort(404));
 }

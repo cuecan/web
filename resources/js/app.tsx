@@ -1,10 +1,13 @@
 import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 
+import SiteLayout from './layouts/site';
+
 void createInertiaApp({
     serverHead: true,
+    layout: (name) => (name === 'Error' ? null : SiteLayout),
     progress: {
-        color: '#F53003',
+        color: '#e77539',
     },
 });
 

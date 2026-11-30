@@ -7,8 +7,196 @@
 @source not '../../target';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Daylight architectural gallery surfaces */
+    --color-paper: #f4f6f9;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #eaf0f6;
+    --color-ink: #0e172e;
+    --color-ink-muted: #46536e;
+    --color-rule: #d5dde8;
+
+    /* Broadcast reference monitor dark stage */
+    --color-stage: #0b1226;
+    --color-stage-surface: #121d3b;
+    --color-stage-rule: #24335a;
+    --color-stage-ink: #f5f7fc;
+    --color-stage-muted: #a7b4cf;
+
+    /* Single deliberate CueCan signal accent */
+    --color-signal: #c24511;
+    --color-signal-bright: #e77539;
+}
+
+:root {
+    --text-section: clamp(1.75rem, 2.8vw, 2.5rem);
+    --text-body: 1.0625rem;
+    --text-ui: 0.875rem;
+}
+
+html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+}
+
+::selection {
+    background-color: color-mix(in srgb, var(--color-signal-bright) 26%, transparent);
+    color: var(--color-ink);
+}
+
+.bg-stage ::selection,
+.bg-stage::selection,
+.bg-stage-surface ::selection,
+.bg-stage-surface::selection,
+.bg-ink ::selection,
+.bg-ink::selection {
+    background-color: var(--color-signal-bright);
+    color: var(--color-stage);
+}
+
+.type-section {
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+}
+
+.type-body {
+    font-size: var(--text-body);
+    line-height: 1.65;
+}
+
+.type-subhead {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+}
+
+.type-ui {
+    font-size: var(--text-ui);
+    line-height: 1.45;
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Subtle calibrated grid texture for optical viewfinder stages */
+.stage-grid {
+    background-image:
+        linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.paper-grid {
+    background-image:
+        linear-gradient(to right, rgb(14 23 46 / 0.042) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(14 23 46 / 0.042) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+@keyframes viewfinder-enter {
+    from {
+        opacity: 0.92;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-viewfinder {
+    animation: viewfinder-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle mascot illustration animations (disabled automatically under prefers-reduced-motion) */
+@keyframes cc-blink {
+    0%,
+    93%,
+    100% {
+        scale: 1 0;
+    }
+    95.5% {
+        scale: 1 1;
+    }
+}
+
+@keyframes cc-nat-fly {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 5px -7px;
+    }
+}
+
+@keyframes cc-nat-dash {
+    to {
+        stroke-dashoffset: -24;
+    }
+}
+
+@keyframes cc-sparkle {
+    0%,
+    100% {
+        opacity: 1;
+        scale: 1;
+    }
+    50% {
+        opacity: 0.3;
+        scale: 0.72;
+    }
+}
+
+.cc-lid {
+    transform-box: fill-box;
+    transform-origin: top;
+    scale: 1 0;
+    animation: cc-blink 5.6s infinite;
+}
+
+.cc-nat-fly {
+    animation: cc-nat-fly 4.2s ease-in-out infinite;
+}
+
+.cc-nat-dash {
+    animation: cc-nat-dash 1.8s linear infinite;
+}
+
+.cc-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cc-sparkle 2.2s ease-in-out infinite;
+}
+
+.cc-sparkle-delay {
+    animation-delay: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-viewfinder {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

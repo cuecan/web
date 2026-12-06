@@ -14,6 +14,7 @@ import transcriptShot from '../../images/screen-recorder/transcript.jpg';
 
 const SOURCE_URL = 'https://github.com/cuecan/screen-recorder';
 const DOWNLOAD_URL = 'https://github.com/cuecan/screen-recorder/releases/latest/download/CueCan.dmg';
+const PREORDER_URL = '#preorder';
 const ISSUES_URL = 'https://github.com/cuecan/screen-recorder/issues/new/choose';
 const DISCUSSIONS_URL = 'https://github.com/cuecan/screen-recorder/discussions';
 const CONNECT_COMMAND = 'claude mcp add cuecan-mac -- /Applications/CueCan.app/Contents/Helpers/cuecan mcp';
@@ -35,19 +36,19 @@ const FRAMING_PRESETS: Record<
         label: 'Tall card',
         src: cardFrame,
         alt: 'A 16:9 frame rendered by CueCan showing the screen with a tall rounded camera card on the right edge',
-        caption: 'Screen with a tall camera card on the right edge',
+        caption: 'Screen with a tall camera card on the right',
     },
     'corner-card': {
         label: 'Corner card',
         src: bubbleFrame,
         alt: 'A 16:9 frame rendered by CueCan showing the full screen with a compact rounded camera card in the bottom corner',
-        caption: 'Full screen with a rounded camera card in the corner',
+        caption: 'Full screen with a small camera card in the corner',
     },
     camera: {
         label: 'Camera only',
         src: cameraFrame,
         alt: 'A 16:9 frame rendered by CueCan showing the presenter camera alone',
-        caption: 'Full-frame presenter camera',
+        caption: 'Just your camera, full frame',
     },
 };
 
@@ -58,7 +59,7 @@ const SCALE_STOPS = [
         dimensions: '1920 × 1080',
         frameWidthPct: 92,
         outputSizeClass: 'text-[0.875rem]',
-        note: 'Full desktop capture at native scale.',
+        note: 'Captures a full 1920 × 1080 area at native scale.',
     },
     {
         value: 1,
@@ -66,7 +67,7 @@ const SCALE_STOPS = [
         dimensions: '1280 × 720',
         frameWidthPct: 78,
         outputSizeClass: 'text-[1.0625rem]',
-        note: 'Window re-snaps tighter so body text reads cleanly on laptops.',
+        note: 'Snaps the window smaller so text is easy to read on a laptop.',
     },
     {
         value: 2,
@@ -74,7 +75,7 @@ const SCALE_STOPS = [
         dimensions: '960 × 540',
         frameWidthPct: 64,
         outputSizeClass: 'text-[1.0625rem] font-semibold',
-        note: 'Crisp terminal and code readability with zero post-production zoom.',
+        note: 'Code and terminals stay readable without zooming in post.',
     },
     {
         value: 3,
@@ -82,7 +83,7 @@ const SCALE_STOPS = [
         dimensions: '640 × 360',
         frameWidthPct: 52,
         outputSizeClass: 'text-[1.0625rem] font-bold tracking-[-0.01em]',
-        note: 'Tight UI focus that stays sharp even on phone screens.',
+        note: 'Small UI stays readable, even on a phone.',
     },
 ] as const;
 
@@ -96,46 +97,43 @@ const INSPECTOR_TABS: {
         id: 'layouts',
         title: 'Layouts',
         summary: 'Switch any clip between Side by side, Card, Camera, or Screen.',
-        detail: 'Adjust card position, size, shape, and captions per clip without re-recording.',
+        detail: 'Change card position, size, shape, and captions per clip without re-recording.',
     },
     {
         id: 'framing',
         title: 'Framing',
         summary: 'Move the camera card, zoom in, or hold on a single screen frame.',
-        detail: 'Cut from a full-screen walkthrough to a close-up in one click.',
+        detail: 'Cut from your screen to a close-up of you in one click.',
     },
     {
         id: 'sound',
         title: 'Sound',
-        summary: 'Clean up room noise, shape voice tone, and level loudness for YouTube.',
-        detail: 'Mic and Mac system audio stay on separate tracks so nothing gets buried.',
+        summary: 'Reduce room noise, clean up your voice, and match YouTube loudness.',
+        detail: "Mic and Mac audio stay on separate tracks so one doesn't drown out the other.",
     },
 ];
 
-const PRIVACY_PILLARS = [
+const MAC_NATIVE_FACTS = [
     {
-        title: 'Signed & notarized',
-        body: 'Developer ID signed (Jelled Media, LLC) and Apple notarized. No account, no analytics, no crash reporting.',
+        title: 'Native Swift app',
+        body: 'Built for Apple silicon on macOS 26+. Runs offline with no account.',
     },
     {
-        title: 'Plain files in ~/Movies/CueCan',
-        body: 'Standard .mov, .wav, and .json files on your Mac. Originals are never overwritten.',
+        title: 'Plain files on disk',
+        body: 'Recordings and projects live in ~/Movies/CueCan as .mov, .wav, and .json files.',
     },
     {
-        title: 'Works completely offline',
-        body: 'After the local speech models download once, turn off Wi-Fi or block CueCan in Little Snitch. Everything still runs.',
-    },
-    {
-        title: 'Optional Accessibility',
-        body: 'Only used to snap windows into the frame. Never reads keystrokes or asks for Input Monitoring.',
+        title: 'Source on GitHub',
+        body: 'Signed and notarized binaries, with the source public if you want to read or compile it yourself.',
     },
 ];
 
-const BETA_TERMS = [
-    'Free 30-day public beta & updates',
-    'One-time purchase for v1.0 and all 1.x updates',
-    'Plain local files, yours forever',
-    'Source-available on GitHub',
+const PREORDER_TERMS = [
+    'Limited-time $39 pre-order ($79 once v1 is tagged)',
+    'No subscription or annual fee',
+    'Not charged again until v2',
+    'Full refund if v1 never launches',
+    'Always free to compile from source',
 ];
 
 /** The CueCan for Mac landing page. */
@@ -146,7 +144,7 @@ export default function Home() {
             <AspectCaptureSection />
             <TranscriptEditorSection />
             <AgentMcpSection />
-            <PrivacyTrustSection />
+            <BuiltForMacSection />
             <ClosingBandSection />
         </>
     );
@@ -170,19 +168,15 @@ function HeroStage() {
 
             <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
                 <div className="mx-auto max-w-4xl text-center">
-                    <p className="type-ui mb-5 inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3.5 py-1 font-medium text-ink-muted">
-                        <span aria-hidden="true" className="size-1.5 rounded-full bg-signal" />
-                        <span>Source-available · Public Beta for Mac</span>
-                    </p>
                     <h1
                         id="hero-heading"
                         className="font-display text-[clamp(2.5rem,5.8vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.045em] text-balance text-ink"
                     >
-                        Frame the shot before you record.
+                        Screen recordings people can actually read.
                     </h1>
                     <p className="type-body mx-auto mt-5 max-w-2xl text-pretty text-ink-muted">
-                        A native macOS screen recorder that captures 16:9 and 9:16 in one take, keeps code readable
-                        without post-zooming, and lets you cut mistakes straight from a local transcript.
+                        Snap windows into a smaller 16:9 or 9:16 frame so your subject fills the video without zooming
+                        in post.
                     </p>
 
                     <div className="mt-7 flex flex-col items-center gap-3">
@@ -204,9 +198,7 @@ function HeroStage() {
                                 <span>View on GitHub</span>
                             </a>
                         </div>
-                        <p className="type-ui text-ink-muted">
-                            Beta builds expire after 30 days · One-time purchase at v1.0 · Apple silicon, macOS 26+
-                        </p>
+                        <p className="type-ui text-ink-muted">Free beta · Apple silicon, macOS 26+</p>
                     </div>
                 </div>
 
@@ -401,34 +393,34 @@ function AspectCaptureSection() {
                 <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16">
                     <div>
                         <h2 id="capture-heading" className="type-section text-balance text-stage-ink">
-                            Readable code on every screen.
+                            Frame the shot before you record.
                         </h2>
                         <p className="type-body mt-4 max-w-[54ch] text-stage-muted">
-                            Recording a whole Retina display shrinks your code to unreadable specks, leaving you to crop
-                            and keyframe zooms in post, then record again for Shorts. CueCan puts the exact 16:9 and
-                            9:16 frames on your desktop before you hit record.
+                            If you record a full Retina display, your code ends up tiny. You&rsquo;re stuck cropping and
+                            keyframing zooms in an editor, then recording again for Shorts. CueCan puts a 16:9 or 9:16
+                            frame on your desktop before you hit record.
                         </p>
 
                         <dl className="mt-10 divide-y divide-stage-rule border-t border-stage-rule">
                             <div className="py-5">
-                                <dt className="type-subhead text-stage-ink">Snap any window flush</dt>
+                                <dt className="type-subhead text-stage-ink">Snap windows to the frame</dt>
                                 <dd className="type-body mt-1.5 text-stage-muted">
-                                    Pick 16:9, 9:16, or both at once. Drag a window into the frame and it snaps to the
-                                    edges with no black bars or crooked borders.
+                                    Pick 16:9, 9:16, or both at once. Drag a window into the frame and it fits edge to
+                                    edge, with no black bars or crooked edges.
                                 </dd>
                             </div>
                             <div className="py-5">
                                 <dt className="type-subhead text-stage-ink">Shrink the frame for bigger text</dt>
                                 <dd className="type-body mt-1.5 text-stage-muted">
-                                    Resize to 1.5×, 2×, or 3× and the window snaps to fit, so terminals and UI stay
-                                    crisp at 1080p or 4K, even on a phone.
+                                    Resize the frame to 1.5×, 2×, or 3× and the window resizes with it, so code and
+                                    menus stay legible at 1080p or 4K, even on a phone.
                                 </dd>
                             </div>
                             <div className="py-5">
-                                <dt className="type-subhead text-stage-ink">Separate tracks, locked in sync</dt>
+                                <dt className="type-subhead text-stage-ink">Separate tracks that stay in sync</dt>
                                 <dd className="type-body mt-1.5 text-stage-muted">
-                                    Screen, camera, mic, and Mac system audio save as separate files in one take, with
-                                    pause/resume and lip sync calibrated once for your gear.
+                                    Screen, camera, mic, and Mac audio save as separate files in one take. You can pause
+                                    and resume mid-take, and calibrate lip sync once for your setup.
                                 </dd>
                             </div>
                         </dl>
@@ -507,9 +499,9 @@ function AspectCaptureSection() {
 
                             <div className="mt-4 border border-stage-rule bg-stage px-4 py-3">
                                 <div className="flex items-baseline justify-between gap-3">
-                                    <span className="type-ui text-stage-muted">1080p export readability</span>
+                                    <span className="type-ui text-stage-muted">1080p export size</span>
                                     <span className="type-ui tabular font-semibold text-signal-bright">
-                                        {activeScale.label} crisp text
+                                        {activeScale.label} text size
                                     </span>
                                 </div>
                                 <p className={`mt-1 font-mono text-stage-ink ${activeScale.outputSizeClass}`}>
@@ -552,12 +544,12 @@ function TranscriptEditorSection() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
                 <div className="max-w-3xl">
                     <h2 id="editor-heading" className="type-section text-balance text-ink">
-                        Cut words, not waveforms.
+                        Delete words to cut the video.
                     </h2>
                     <p className="type-body mt-4 max-w-[60ch] text-ink-muted">
-                        Hunting through a timeline for false starts and dead air takes longer than recording. CueCan
-                        transcribes locally on your Mac with word-level timing, so you can highlight a retake or pause
-                        in the text and delete it. Your original files are never modified.
+                        Scrubbing a timeline for false starts and long pauses usually takes longer than recording.
+                        CueCan transcribes your take locally with word-level timing, so you can select a retake or pause
+                        in the text and delete it. Your original files aren&rsquo;t touched.
                     </p>
                 </div>
 
@@ -660,8 +652,8 @@ function TranscriptEditorSection() {
                 </div>
 
                 <p className="type-body mt-8 max-w-[65ch] text-ink-muted">
-                    Export 1080p or 4K video and vertical Shorts with SRT subtitles, or hand off an FCPXML timeline
-                    straight to Final Cut Pro or DaVinci Resolve.
+                    Export 1080p or 4K video, vertical Shorts, and SRT subtitles, or export an FCPXML timeline for Final
+                    Cut Pro or DaVinci Resolve.
                 </p>
             </div>
         </section>
@@ -690,12 +682,11 @@ function AgentMcpSection() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
                 <div className="max-w-3xl">
                     <h2 id="agent-heading" className="type-section text-balance text-stage-ink">
-                        Skip the rough cut with Claude Code.
+                        Let Claude do the rough cut.
                     </h2>
                     <p className="type-body mt-4 max-w-[60ch] text-stage-muted">
-                        CueCan does everything on its own without an AI agent. When you want to move faster, its
-                        built-in local MCP server lets Claude clean up retakes, silences, and custom vocabulary directly
-                        in your open project.
+                        Connect Claude Code over the built-in MCP server to cut retakes, remove silences, and fix custom
+                        terms directly in your open project.
                     </p>
                 </div>
 
@@ -766,45 +757,30 @@ function AgentMcpSection() {
     );
 }
 
-function PrivacyTrustSection() {
+function BuiltForMacSection() {
     return (
-        <section aria-labelledby="privacy-heading" className="border-t border-rule bg-surface py-20 sm:py-28">
+        <section aria-labelledby="built-for-mac-heading" className="border-t border-rule bg-surface py-14 sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
-                <div className="max-w-3xl">
-                    <h2 id="privacy-heading" className="type-section text-balance text-ink">
-                        100% local. Zero telemetry. Auditable.
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <h2 id="built-for-mac-heading" className="type-section text-balance text-ink">
+                        Built for Mac.
                     </h2>
-                    <p className="type-body mt-4 max-w-[62ch] text-ink-muted">
-                        Your recordings, voice tracks, and transcripts never leave your Mac. The{' '}
-                        <a
-                            href={SOURCE_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-signal underline decoration-signal/45 underline-offset-3 transition-colors duration-150 hover:text-ink"
-                        >
-                            source code is public on GitHub
-                        </a>{' '}
-                        so you can verify every line yourself.
-                    </p>
-                </div>
-
-                <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-                    {PRIVACY_PILLARS.map((pillar) => (
-                        <div key={pillar.title} className="border-t border-rule pt-5">
-                            <h3 className="type-subhead text-ink">{pillar.title}</h3>
-                            <p className="type-body mt-2.5 text-ink-muted">{pillar.body}</p>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="mt-10">
                     <Link
                         href="/mac/privacy"
-                        className="type-body inline-flex items-center gap-2 font-display font-semibold text-signal transition-colors duration-150 hover:text-ink"
+                        className="type-ui inline-flex items-center gap-1.5 font-medium text-ink-muted transition-colors duration-150 hover:text-ink"
                     >
-                        <span>See the exact network requests CueCan can make</span>
+                        <span>Privacy &amp; network details</span>
                         <ArrowRightIcon />
                     </Link>
+                </div>
+
+                <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+                    {MAC_NATIVE_FACTS.map((fact) => (
+                        <div key={fact.title} className="border-t border-rule pt-4">
+                            <h3 className="type-subhead text-ink">{fact.title}</h3>
+                            <p className="type-body mt-2 text-ink-muted">{fact.body}</p>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>
@@ -813,22 +789,27 @@ function PrivacyTrustSection() {
 
 function ClosingBandSection() {
     return (
-        <section aria-labelledby="beta-pricing-heading" className="border-t border-rule bg-paper">
+        <section
+            id="preorder"
+            aria-labelledby="preorder-heading"
+            className="scroll-mt-20 border-t border-rule bg-paper"
+        >
             <div className="mx-auto grid max-w-6xl divide-y divide-rule px-5 sm:px-8 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
                 <div className="py-16 lg:py-24 lg:pr-12">
-                    <h2 id="beta-pricing-heading" className="type-section text-balance text-ink">
-                        Source-available. Pay once, own v1 forever.
+                    <h2 id="preorder-heading" className="type-section text-balance text-ink">
+                        No subscriptions or annual fees.
                     </h2>
+
+                    <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span className="font-display text-[2.5rem] leading-none font-bold tracking-[-0.04em] tabular text-ink">
+                            $39
+                        </span>
+                        <span className="type-subhead tabular text-ink-muted line-through">$79</span>
+                        <span className="type-ui text-ink-muted">Limited-time pre-order · $79 once v1 is tagged</span>
+                    </div>
+
                     <p className="type-body mt-4 max-w-[56ch] text-ink-muted">
-                        Signed and notarized public beta builds are free for everyone, including companies. Each beta
-                        build records for 30 days with free updates, and anything you&rsquo;ve recorded stays openable
-                        and exportable forever.
-                    </p>
-                    <p className="type-body mt-3 max-w-[56ch] text-ink-muted">
-                        At v1.0, official builds will be a{' '}
-                        <strong className="font-semibold text-ink">one-time purchase</strong> with no subscription
-                        (price TBD, backed by a money-back guarantee), covering signed binaries and all 1.x automatic
-                        updates. Solo individuals can compile from the{' '}
+                        CueCan is free during the beta, and you can always compile it from the{' '}
                         <a
                             href={SOURCE_URL}
                             target="_blank"
@@ -837,12 +818,13 @@ function ClosingBandSection() {
                         >
                             source on GitHub
                         </a>{' '}
-                        anytime (without automatic updates); companies and organizations with more than one person need
-                        a paid per-seat license at v1.0.
+                        for free. Pre-ordering supports continued development in exchange for the convenience of signed
+                        binaries. You won&rsquo;t be charged again until v2, and if v1 never launches, you get a full
+                        refund.
                     </p>
 
-                    <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
-                        {BETA_TERMS.map((term) => (
+                    <ul className="mt-6 space-y-2">
+                        {PREORDER_TERMS.map((term) => (
                             <li key={term} className="type-body flex items-center gap-2.5 text-ink">
                                 <span aria-hidden="true" className="size-1.5 shrink-0 bg-signal" />
                                 <span>{term}</span>
@@ -850,14 +832,23 @@ function ClosingBandSection() {
                         ))}
                     </ul>
 
-                    <div className="mt-9">
-                        <a
-                            href={DOWNLOAD_URL}
-                            className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg bg-ink px-6 font-display font-semibold text-surface transition-[background-color,transform] duration-180 ease-out hover:bg-stage-surface active:translate-y-px"
-                        >
-                            <DownloadIcon />
-                            <span>Download Free Beta</span>
-                        </a>
+                    <div className="mt-8">
+                        <div className="flex flex-wrap items-center gap-3">
+                            <a
+                                href={PREORDER_URL}
+                                className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg bg-ink px-6 font-display font-semibold text-surface transition-[background-color,transform] duration-180 ease-out hover:bg-stage-surface active:translate-y-px"
+                            >
+                                <span>Pre-order for $39</span>
+                                <ArrowRightIcon />
+                            </a>
+                            <a
+                                href={DOWNLOAD_URL}
+                                className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg border border-rule bg-surface px-6 font-display font-semibold text-ink transition-[border-color,background-color,transform] duration-180 ease-out hover:border-ink/30 hover:bg-paper active:translate-y-px"
+                            >
+                                <DownloadIcon />
+                                <span>Download Free Beta</span>
+                            </a>
+                        </div>
                         <p className="type-ui mt-4 text-ink-muted">
                             Found a bug?{' '}
                             <a
@@ -884,10 +875,10 @@ function ClosingBandSection() {
 
                 <div className="flex flex-col justify-between py-16 lg:py-24 lg:pl-12">
                     <div>
-                        <h2 className="type-section text-balance text-ink">Guides to get the most out of CueCan.</h2>
+                        <h2 className="type-section text-balance text-ink">Guides for recording and editing.</h2>
                         <p className="type-body mt-4 max-w-[52ch] text-ink-muted">
-                            Short guides on aspect-first recording, transcript editing, audio cleanup, and optional
-                            Claude Code workflows.
+                            Walkthroughs on framing your screen, editing from the transcript, cleaning up audio, and
+                            connecting Claude Code.
                         </p>
                     </div>
 

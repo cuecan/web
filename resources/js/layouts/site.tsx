@@ -16,8 +16,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     const page = usePage<{ name: string }>();
     const { name } = page.props;
     const isHome = page.component === 'home';
-    const isGuides = page.component.startsWith('guides/');
-    const isPrivacy = page.component === 'mac/privacy';
     const [scrolled, setScrolled] = useState(false);
     const topSentinelRef = useRef<HTMLDivElement>(null);
 
@@ -77,43 +75,29 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                     </Link>
 
                     <nav aria-label="Primary" className="flex items-center gap-6 sm:gap-8">
-                        <Link
-                            href="/"
-                            aria-current={isHome ? 'page' : undefined}
-                            className={[
-                                'type-ui whitespace-nowrap font-medium transition-colors duration-150',
-                                isHome ? 'text-ink' : 'text-ink-muted hover:text-ink',
-                            ].join(' ')}
-                        >
-                            Mac app
-                        </Link>
-                        <Link
-                            href="/guides"
-                            aria-current={isGuides ? 'page' : undefined}
-                            className={[
-                                'type-ui whitespace-nowrap font-medium transition-colors duration-150',
-                                isGuides ? 'text-signal' : 'text-ink-muted hover:text-ink',
-                            ].join(' ')}
-                        >
-                            Guides
-                        </Link>
-                        <Link
-                            href="/mac/privacy"
-                            aria-current={isPrivacy ? 'page' : undefined}
-                            className={[
-                                'type-ui hidden whitespace-nowrap font-medium transition-colors duration-150 sm:inline',
-                                isPrivacy ? 'text-signal' : 'text-ink-muted hover:text-ink',
-                            ].join(' ')}
-                        >
-                            Privacy
-                        </Link>
+                        {isHome ? (
+                            <a
+                                href="#preorder"
+                                className="type-ui whitespace-nowrap font-medium text-ink-muted transition-colors duration-150 hover:text-ink"
+                            >
+                                Pricing
+                            </a>
+                        ) : (
+                            <Link
+                                href="/#preorder"
+                                className="type-ui whitespace-nowrap font-medium text-ink-muted transition-colors duration-150 hover:text-ink"
+                            >
+                                Pricing
+                            </Link>
+                        )}
                         <a
                             href={GITHUB_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="type-ui hidden whitespace-nowrap font-medium text-ink-muted transition-colors duration-150 hover:text-ink sm:inline"
+                            className="type-ui inline-flex items-center gap-1 whitespace-nowrap font-medium text-ink-muted transition-colors duration-150 hover:text-ink"
                         >
-                            GitHub
+                            <span>GitHub</span>
+                            <ExternalLinkIcon />
                         </a>
                     </nav>
                 </div>
@@ -249,5 +233,24 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                 </div>
             </footer>
         </div>
+    );
+}
+
+function ExternalLinkIcon() {
+    return (
+        <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+        </svg>
     );
 }

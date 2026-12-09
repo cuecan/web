@@ -14,7 +14,7 @@ import transcriptShot from '../../images/screen-recorder/transcript.jpg';
 
 const SOURCE_URL = 'https://github.com/cuecan/screen-recorder';
 const DOWNLOAD_URL = 'https://github.com/cuecan/screen-recorder/releases/latest/download/CueCan.dmg';
-const PURCHASE_URL = '#pricing';
+const PURCHASE_URL = 'https://buy.polar.sh/polar_cl_Cwh1JHCZ6BmnCSZamy8vKPnKL53Mb67JA9aSk3GqfnL';
 const ISSUES_URL = 'https://github.com/cuecan/screen-recorder/issues/new/choose';
 const DISCUSSIONS_URL = 'https://github.com/cuecan/screen-recorder/discussions';
 const CONNECT_COMMAND = 'claude mcp add cuecan-mac -- /Applications/CueCan.app/Contents/Helpers/cuecan mcp';
@@ -140,7 +140,7 @@ const SUPPORTER_TIER_ITEMS = [
     'Signed, notarized binaries with automatic updates',
     'Every 1.x update included (not charged again until v2)',
     'No subscription, no account, works offline',
-    'Full refund if v1 never launches',
+    'Full refund if v1.0 never ships',
 ];
 
 /** The CueCan for Mac landing page. */
@@ -885,8 +885,8 @@ function PricingSection() {
                             </div>
 
                             <p className="type-body mt-4 text-stage-muted">
-                                Back development today and get signed beta builds now, plus your v1.0 license when
-                                tagged. No annual fee, and a full refund if v1 never launches.
+                                Support development today and lock in half off v1.0. You get signed beta builds right
+                                away and your v1.0 license as soon as it ships.
                             </p>
 
                             <ul className="mt-8 divide-y divide-stage-rule border-t border-stage-rule">

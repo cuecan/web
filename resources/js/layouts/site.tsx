@@ -77,14 +77,14 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                     <nav aria-label="Primary" className="flex items-center gap-6 sm:gap-8">
                         {isHome ? (
                             <a
-                                href="#preorder"
+                                href="#pricing"
                                 className="type-ui whitespace-nowrap font-medium text-ink-muted transition-colors duration-150 hover:text-ink"
                             >
                                 Pricing
                             </a>
                         ) : (
                             <Link
-                                href="/#preorder"
+                                href="/#pricing"
                                 className="type-ui whitespace-nowrap font-medium text-ink-muted transition-colors duration-150 hover:text-ink"
                             >
                                 Pricing

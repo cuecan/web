@@ -14,7 +14,7 @@ import transcriptShot from '../../images/screen-recorder/transcript.jpg';
 
 const SOURCE_URL = 'https://github.com/cuecan/screen-recorder';
 const DOWNLOAD_URL = 'https://github.com/cuecan/screen-recorder/releases/latest/download/CueCan.dmg';
-const PREORDER_URL = '#preorder';
+const PURCHASE_URL = '#pricing';
 const ISSUES_URL = 'https://github.com/cuecan/screen-recorder/issues/new/choose';
 const DISCUSSIONS_URL = 'https://github.com/cuecan/screen-recorder/discussions';
 const CONNECT_COMMAND = 'claude mcp add cuecan-mac -- /Applications/CueCan.app/Contents/Helpers/cuecan mcp';
@@ -128,12 +128,19 @@ const MAC_NATIVE_FACTS = [
     },
 ];
 
-const PREORDER_TERMS = [
-    'Limited-time $39 pre-order ($79 once v1 is tagged)',
-    'No subscription or annual fee',
-    'Not charged again until v2',
+const FREE_TIER_ITEMS = [
+    'Signed Mac beta builds (30-day rolling updates)',
+    'Full source code on GitHub',
+    'Free to compile from source for solo use',
+    'Plain .mov, .wav, and .json files you keep forever',
+];
+
+const SUPPORTER_TIER_ITEMS = [
+    'Signed Mac beta today, plus v1.0 license when tagged',
+    'Signed, notarized binaries with automatic updates',
+    'Every 1.x update included (not charged again until v2)',
+    'No subscription, no account, works offline',
     'Full refund if v1 never launches',
-    'Always free to compile from source',
 ];
 
 /** The CueCan for Mac landing page. */
@@ -145,7 +152,8 @@ export default function Home() {
             <TranscriptEditorSection />
             <AgentMcpSection />
             <BuiltForMacSection />
-            <ClosingBandSection />
+            <PricingSection />
+            <GuidesBandSection />
         </>
     );
 }
@@ -787,112 +795,177 @@ function BuiltForMacSection() {
     );
 }
 
-function ClosingBandSection() {
+function PricingSection() {
     return (
         <section
-            id="preorder"
-            aria-labelledby="preorder-heading"
-            className="scroll-mt-20 border-t border-rule bg-paper"
+            id="pricing"
+            aria-labelledby="pricing-heading"
+            className="paper-grid scroll-mt-20 border-t border-rule bg-paper py-20 sm:py-28"
         >
-            <div className="mx-auto grid max-w-6xl divide-y divide-rule px-5 sm:px-8 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-                <div className="py-16 lg:py-24 lg:pr-12">
-                    <h2 id="preorder-heading" className="type-section text-balance text-ink">
-                        No subscriptions or annual fees.
+            <div className="mx-auto max-w-6xl px-5 sm:px-8">
+                <div className="max-w-2xl">
+                    <h2 id="pricing-heading" className="type-section text-balance text-ink">
+                        Pay once. No subscription.
                     </h2>
-
-                    <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="font-display text-[2.5rem] leading-none font-bold tracking-[-0.04em] tabular text-ink">
-                            $39
-                        </span>
-                        <span className="type-subhead tabular text-ink-muted line-through">$79</span>
-                        <span className="type-ui text-ink-muted">Limited-time pre-order · $79 once v1 is tagged</span>
-                    </div>
-
-                    <p className="type-body mt-4 max-w-[56ch] text-ink-muted">
-                        CueCan is free during the beta, and you can always compile it from the{' '}
-                        <a
-                            href={SOURCE_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-signal underline decoration-signal/45 underline-offset-3 transition-colors duration-150 hover:text-ink"
-                        >
-                            source on GitHub
-                        </a>{' '}
-                        for free. Pre-ordering supports continued development in exchange for the convenience of signed
-                        binaries. You won&rsquo;t be charged again until v2, and if v1 never launches, you get a full
-                        refund.
+                    <p className="type-body mt-4 text-pretty text-ink-muted">
+                        Try the signed Mac beta free today, compile from source anytime, or grab an early supporter
+                        license before v1.0.
                     </p>
+                </div>
 
-                    <ul className="mt-6 space-y-2">
-                        {PREORDER_TERMS.map((term) => (
-                            <li key={term} className="type-body flex items-center gap-2.5 text-ink">
-                                <span aria-hidden="true" className="size-1.5 shrink-0 bg-signal" />
-                                <span>{term}</span>
-                            </li>
-                        ))}
-                    </ul>
+                <div className="mt-12 grid border border-rule bg-surface shadow-[0_28px_60px_-34px_rgb(14_23_46/0.24)] lg:grid-cols-2">
+                    {/* Free tier: signed rolling beta + self-compiled source */}
+                    <div className="flex flex-col justify-between bg-surface p-7 sm:p-10">
+                        <div>
+                            <div className="flex items-center justify-between gap-3">
+                                <p className="type-ui font-display font-semibold text-ink">Free</p>
+                                <span className="type-ui text-ink-muted">Beta &amp; GitHub source</span>
+                            </div>
 
-                    <div className="mt-8">
-                        <div className="flex flex-wrap items-center gap-3">
-                            <a
-                                href={PREORDER_URL}
-                                className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg bg-ink px-6 font-display font-semibold text-surface transition-[background-color,transform] duration-180 ease-out hover:bg-stage-surface active:translate-y-px"
-                            >
-                                <span>Pre-order for $39</span>
-                                <ArrowRightIcon />
-                            </a>
+                            <div className="mt-4 flex items-baseline gap-2.5">
+                                <span className="font-display text-[3rem] leading-none font-bold tracking-[-0.045em] tabular text-ink">
+                                    $0
+                                </span>
+                                <span className="type-ui text-ink-muted">during beta or from source</span>
+                            </div>
+
+                            <p className="type-body mt-4 text-ink-muted">
+                                Use the signed Mac beta while we polish v1, or build CueCan yourself in Xcode for solo
+                                use.
+                            </p>
+
+                            <ul className="mt-8 divide-y divide-rule border-t border-rule">
+                                {FREE_TIER_ITEMS.map((item) => (
+                                    <li key={item} className="type-body flex items-start gap-3 py-3 text-ink">
+                                        <CheckIcon className="mt-1 shrink-0 text-ink-muted" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="mt-9 flex flex-wrap items-center gap-3">
                             <a
                                 href={DOWNLOAD_URL}
-                                className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg border border-rule bg-surface px-6 font-display font-semibold text-ink transition-[border-color,background-color,transform] duration-180 ease-out hover:border-ink/30 hover:bg-paper active:translate-y-px"
+                                className="type-body inline-flex h-12 items-center gap-2.5 rounded-lg border border-rule bg-paper px-5 font-display font-semibold text-ink transition-[border-color,background-color,transform] duration-180 ease-out hover:border-ink/30 hover:bg-surface active:translate-y-px"
                             >
                                 <DownloadIcon />
                                 <span>Download Free Beta</span>
                             </a>
+                            <a
+                                href={SOURCE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="type-ui inline-flex h-12 items-center gap-2 px-3 font-display font-semibold text-ink-muted transition-colors duration-150 hover:text-ink"
+                            >
+                                <GitHubIcon />
+                                <span>Source on GitHub</span>
+                            </a>
                         </div>
-                        <p className="type-ui mt-4 text-ink-muted">
-                            Found a bug?{' '}
+                    </div>
+
+                    {/* Early Supporter tier: dark reference-monitor surface with CueCan signal accent */}
+                    <div className="stage-grid relative flex flex-col justify-between border-t border-rule bg-stage p-7 text-stage-ink sm:p-10 lg:border-t-0 lg:border-l lg:border-stage-rule">
+                        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-signal-bright" />
+
+                        <div>
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <p className="type-ui font-display font-semibold text-signal-bright">Early Supporter</p>
+                                <span className="type-ui tabular border border-stage-rule bg-stage-surface px-2.5 py-0.5 text-stage-muted">
+                                    Save $40 before v1.0
+                                </span>
+                            </div>
+
+                            <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                <span className="font-display text-[3rem] leading-none font-bold tracking-[-0.045em] tabular text-stage-ink">
+                                    $39
+                                </span>
+                                <span className="type-subhead tabular text-stage-muted line-through">$79</span>
+                                <span className="type-ui text-stage-muted">one-time</span>
+                            </div>
+
+                            <p className="type-body mt-4 text-stage-muted">
+                                Back development today and get signed beta builds now, plus your v1.0 license when
+                                tagged. No annual fee, and a full refund if v1 never launches.
+                            </p>
+
+                            <ul className="mt-8 divide-y divide-stage-rule border-t border-stage-rule">
+                                {SUPPORTER_TIER_ITEMS.map((item) => (
+                                    <li key={item} className="type-body flex items-start gap-3 py-3 text-stage-ink">
+                                        <CheckIcon className="mt-1 shrink-0 text-signal-bright" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="mt-9">
                             <a
-                                href={ISSUES_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-signal underline decoration-signal/45 underline-offset-3 transition-colors duration-150 hover:text-ink"
+                                href={PURCHASE_URL}
+                                className="type-body inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-lg bg-signal-bright px-6 font-display font-semibold text-stage transition-[background-color,transform] duration-180 ease-out hover:bg-[#f0844a] active:translate-y-px"
                             >
-                                Report it on GitHub Issues
+                                <span>Get Early Access for $39</span>
+                                <ArrowRightIcon />
                             </a>
-                            . Feature ideas or questions?{' '}
-                            <a
-                                href={DISCUSSIONS_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-signal underline decoration-signal/45 underline-offset-3 transition-colors duration-150 hover:text-ink"
-                            >
-                                Join GitHub Discussions
-                            </a>
-                            .
-                        </p>
+                            <p className="type-ui mt-3 text-center text-stage-muted">
+                                Apple silicon, macOS 26+ · Moves to $79 once v1.0 is tagged.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <div className="flex flex-col justify-between py-16 lg:py-24 lg:pl-12">
-                    <div>
-                        <h2 className="type-section text-balance text-ink">Guides for recording and editing.</h2>
-                        <p className="type-body mt-4 max-w-[52ch] text-ink-muted">
-                            Walkthroughs on framing your screen, editing from the transcript, cleaning up audio, and
-                            connecting Claude Code.
-                        </p>
-                    </div>
-
-                    <div className="mt-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-                        <Link
-                            href="/guides"
-                            className="type-body inline-flex items-center gap-2 font-display font-semibold text-signal transition-colors duration-150 hover:text-ink"
+                <div className="type-ui mt-7 flex flex-col justify-between gap-2 text-ink-muted sm:flex-row sm:items-center">
+                    <p>
+                        Found a bug?{' '}
+                        <a
+                            href={ISSUES_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-signal underline decoration-signal/45 underline-offset-3 transition-colors duration-150 hover:text-ink"
                         >
-                            <span>Browse the guides</span>
-                            <ArrowRightIcon />
-                        </Link>
-                        <SlateBird className="w-[210px] shrink-0 sm:w-[230px]" />
-                    </div>
+                            GitHub Issues
+                        </a>
+                        {' · '}Ideas or questions?{' '}
+                        <a
+                            href={DISCUSSIONS_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-signal underline decoration-signal/45 underline-offset-3 transition-colors duration-150 hover:text-ink"
+                        >
+                            GitHub Discussions
+                        </a>
+                    </p>
+                    <p>Teams of two or more need a per-seat license at v1.0.</p>
                 </div>
+            </div>
+        </section>
+    );
+}
+
+function GuidesBandSection() {
+    return (
+        <section aria-labelledby="guides-heading" className="border-t border-rule bg-paper py-14 sm:py-16">
+            <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
+                <div className="max-w-xl">
+                    <h2
+                        id="guides-heading"
+                        className="font-display text-[1.5rem] leading-[1.12] font-bold tracking-[-0.03em] text-balance text-ink sm:text-[1.75rem]"
+                    >
+                        Guides for recording and editing.
+                    </h2>
+                    <p className="type-body mt-2.5 text-ink-muted">
+                        Walkthroughs on framing your screen, cutting from the transcript, cleaning up audio, and
+                        connecting Claude Code.
+                    </p>
+                    <Link
+                        href="/guides"
+                        className="type-body mt-4 inline-flex items-center gap-2 font-display font-semibold text-signal transition-colors duration-150 hover:text-ink"
+                    >
+                        <span>Browse the guides</span>
+                        <ArrowRightIcon />
+                    </Link>
+                </div>
+                <SlateBird className="w-[170px] shrink-0 sm:w-[200px]" />
             </div>
         </section>
     );
@@ -922,6 +995,25 @@ function GitHubIcon() {
     return (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+        </svg>
+    );
+}
+
+function CheckIcon({ className }: { className?: string }) {
+    return (
+        <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={className}
+        >
+            <path d="M20 6 9 17l-5-5" />
         </svg>
     );
 }

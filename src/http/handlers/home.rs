@@ -9,7 +9,7 @@ const DESCRIPTION: &str = "Native Mac screen recorder and transcript editor for 
 pub async fn show() -> Page {
     let home_url = url::to("/");
     let logo_url = url::to("/icon-512.png");
-    let image_url = url::to("/og-cuecan-mac.png");
+    let image_url = url::to("/og-cuecan-mac-code.png");
 
     let organization = Organization::new().name("CueCan").url(&home_url).logo(&logo_url);
 

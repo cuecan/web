@@ -557,8 +557,8 @@ function TranscriptEditorSection() {
                     <img
                         src={editorShot}
                         alt="CueCan for Mac editor showing the 16:9 video preview, the transcript with retakes and a 4.7 second silence struck out, and a four-clip timeline underneath"
-                        width={1251}
-                        height={808}
+                        width={1155}
+                        height={809}
                         decoding="async"
                         className="block h-auto w-full border border-rule bg-surface shadow-[0_24px_48px_-28px_rgb(14_23_46/0.25)]"
                     />

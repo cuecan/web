@@ -24,7 +24,7 @@ pub fn configure() -> ApplicationBuilder {
                     .og_site_name("CueCan")
                     .og_locale("en_US")
                     .og_image(
-                        OgImage::new("/og-cuecan-mac.png")
+                        OgImage::new("/og-cuecan-mac-code.png")
                             .alt("CueCan for Mac: aspect-first screen recorder and transcript editor")
                             .size(1200, 630)
                             .mime(ImageType::Png),

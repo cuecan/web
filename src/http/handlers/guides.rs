@@ -75,7 +75,7 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
         .front
         .preview_image()
         .map(|img| url::to(&img))
-        .unwrap_or_else(|| url::to("/og-cuecan-mac.png"));
+        .unwrap_or_else(|| url::to("/og-cuecan-mac-code.png"));
 
     let publisher = Organization::new()
         .name("CueCan")
